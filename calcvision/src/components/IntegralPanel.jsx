@@ -78,33 +78,130 @@ export default function IntegralPanel({
         </button>
       </div>
 
-      {/* 구간 슬라이더 */}
-      <div className="space-y-3 mb-4">
-        <div>
-          <label className="text-sm text-gray-400">
-            하한 a = <span className="text-green-400 font-mono">{a.toFixed(1)}</span>
-          </label>
-          <input type="range" min={-10} max={b - 0.1} step={0.1} value={a}
-            onChange={(e) => {
-              const v = parseFloat(e.target.value)
-              setIntegralRange([v, b])
-              if (showRiemann) setRiemannData(riemannRectangles(expression, v, b, numRects, method))
-            }}
-            className="w-full" />
-        </div>
-        <div>
-          <label className="text-sm text-gray-400">
-            상한 b = <span className="text-green-400 font-mono">{b.toFixed(1)}</span>
-          </label>
-          <input type="range" min={a + 0.1} max={10} step={0.1} value={b}
-            onChange={(e) => {
-              const v = parseFloat(e.target.value)
-              setIntegralRange([a, v])
-              if (showRiemann) setRiemannData(riemannRectangles(expression, a, v, numRects, method))
-            }}
-            className="w-full" />
-        </div>
-      </div>
+      {/* 적분 구간 설정 */}
+<div className="bg-gray-900 rounded-2xl p-5 border border-gray-700 mb-4 space-y-5">
+
+  {/* 제목 */}
+  <div className="flex items-center justify-between">
+    <h3 className="text-lg font-semibold text-white">
+      적분 구간
+    </h3>
+
+    <div className="text-sm text-gray-400">
+      [ 
+      <span className="text-green-400 font-mono mx-1">
+        {a.toFixed(1)}
+      </span>
+      ,
+      <span className="text-cyan-400 font-mono mx-1">
+        {b.toFixed(1)}
+      </span>
+      ]
+    </div>
+  </div>
+
+  {/* 하한 */}
+  <div className="space-y-2">
+    <div className="flex justify-between items-center">
+      <label className="text-sm text-gray-300">
+        하한 a
+      </label>
+
+      <input
+        type="number"
+        value={a}
+        step={0.1}
+        onChange={(e) => {
+          const v = Math.min(parseFloat(e.target.value), b - 0.1)
+          setIntegralRange([v, b])
+
+          if (showRiemann) {
+            setRiemannData(
+              riemannRectangles(expression, v, b, numRects, method)
+            )
+          }
+        }}
+        className="w-24 bg-gray-800 border border-gray-600 rounded-lg px-2 py-1 text-green-400 font-mono"
+      />
+    </div>
+
+    <input
+      type="range"
+      min={-10}
+      max={10}
+      step={0.1}
+      value={a}
+      onChange={(e) => {
+        const v = Math.min(parseFloat(e.target.value), b - 0.1)
+
+        setIntegralRange([v, b])
+
+        if (showRiemann) {
+          setRiemannData(
+            riemannRectangles(expression, v, b, numRects, method)
+          )
+        }
+      }}
+      className="
+        w-full
+        accent-green-400
+        cursor-pointer
+      "
+    />
+  </div>
+
+  {/* 상한 */}
+  <div className="space-y-2">
+    <div className="flex justify-between items-center">
+      <label className="text-sm text-gray-300">
+        상한 b
+      </label>
+
+      <input
+        type="number"
+        value={b}
+        step={0.1}
+        onChange={(e) => {
+          const v = Math.max(parseFloat(e.target.value), a + 0.1)
+
+          setIntegralRange([a, v])
+
+          if (showRiemann) {
+            setRiemannData(
+              riemannRectangles(expression, a, v, numRects, method)
+            )
+          }
+        }}
+        className="w-24 bg-gray-800 border border-gray-600 rounded-lg px-2 py-1 text-cyan-400 font-mono"
+      />
+    </div>
+
+    <input
+      type="range"
+      min={-10}
+      max={10}
+      step={0.1}
+      value={b}
+      onChange={(e) => {
+        const v = Math.max(parseFloat(e.target.value), a + 0.1)
+
+        setIntegralRange([a, v])
+
+        if (showRiemann) {
+          setRiemannData(
+            riemannRectangles(expression, a, v, numRects, method)
+          )
+        }
+      }}
+      className="
+        w-full
+        accent-cyan-400
+        cursor-pointer
+      "
+    />
+  </div>
+
+</div>
 
       {/* 리만합 옵션 */}
       {showRiemann && (
