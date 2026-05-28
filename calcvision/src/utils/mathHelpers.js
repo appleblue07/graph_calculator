@@ -40,22 +40,106 @@ export function evaluateAt(expr, x) {
  * @param {number} xMax - x 최댓값
  * @param {number} points - 점 개수
  */
-export function generatePoints(expr, xMin = -10, xMax = 10, points = 500) {
+export function generatePoints(
+  expr,
+  xMin = -100,
+  xMax = 100,
+  points = 12000
+) {
   const xs = []
   const ys = []
-  const step = (xMax - xMin) / points
-  for (let i = 0; i <= points; i++) {
-    const x = xMin + i * step
-    const y = evaluateAt(expr, x)
-    if (y !== null && Math.abs(y) < 1e6) {
+
+  // 화면 표시 제한
+  const Y_LIMIT = 1e6
+
+  // 중앙부 고해상도
+  const CENTER_RANGE = 10
+
+  // step 계산
+  const outerStep =
+    (xMax - xMin) / points
+
+  const innerStep =
+    outerStep / 8
+
+  let prevY = null
+
+  function addPoint(x) {
+    // 0 근처 직접 접근 방지
+    if (Math.abs(x) < 1e-12) {
       xs.push(x)
-      ys.push(y)
-    } else {
-      // 불연속점 처리: null 삽입으로 선 끊기
-      xs.push(x)
-      ys.push(null)
+      ys.push(NaN)
+      prevY = null
+      return
     }
+
+    const y = evaluateAt(expr, x)
+
+    // 계산 실패
+    if (
+      y === null ||
+      y === undefined ||
+      isNaN(y) ||
+      !isFinite(y)
+    ) {
+      xs.push(x)
+      ys.push(NaN)
+      prevY = null
+      return
+    }
+
+    // 너무 큰 값 제거
+    if (Math.abs(y) > Y_LIMIT) {
+      xs.push(x)
+      ys.push(NaN)
+      prevY = null
+      return
+    }
+
+    // 수직 점근선 감지
+    if (
+      prevY !== null &&
+      Math.abs(y - prevY) > 1000
+    ) {
+      xs.push(x)
+      ys.push(NaN)
+      prevY = null
+      return
+    }
+
+    xs.push(x)
+    ys.push(y)
+
+    prevY = y
   }
+
+  // 왼쪽 바깥
+  for (
+    let x = xMin;
+    x < -CENTER_RANGE;
+    x += outerStep
+  ) {
+    addPoint(x)
+  }
+
+  // 중앙 고해상도
+  for (
+    let x = -CENTER_RANGE;
+    x <= CENTER_RANGE;
+    x += innerStep
+  ) {
+    addPoint(x)
+  }
+
+  // 오른쪽 바깥
+  for (
+    let x = CENTER_RANGE;
+    x <= xMax;
+    x += outerStep
+  ) {
+    addPoint(x)
+  }
+
   return { xs, ys }
 }
 

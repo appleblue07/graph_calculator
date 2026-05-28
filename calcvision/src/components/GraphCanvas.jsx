@@ -19,7 +19,7 @@ export default function GraphCanvas({
   integralRange,
   showIntegral,
   riemannData,
-  xRange = [-10, 10],
+  xRange = [-100, 100],
 }) {
   // 메모이제이션으로 불필요한 재계산 방지
   const traces = useMemo(() => {
