@@ -44,7 +44,7 @@ export function generatePoints(
   expr,
   xMin = -100,
   xMax = 100,
-  points = 12000
+  points = 6000
 ) {
   const xs = []
   const ys = []
@@ -251,7 +251,17 @@ export function analyzeFunctionFeatures(expr, xMin = -100, xMax = 100) {
     for (let x = xMin; x <= xMax; x += step) {
       const dy = evaluateAt(deriv, x)
       if (dy === null) continue
-      const currentSign = dy > 0 ? 1 : dy < 0 ? -1 : 0
+      const DERIV_LIMIT = 1000
+
+      const currentSign =
+        !Number.isFinite(dy) ||
+        Math.abs(dy) > DERIV_LIMIT
+          ? 0
+          : dy > 0
+            ? 1
+            : dy < 0
+              ? -1
+              : 0
 
       // 극값 탐지: 부호 변화
       if (prevSign !== null && prevSign !== currentSign) {
@@ -267,13 +277,13 @@ export function analyzeFunctionFeatures(expr, xMin = -100, xMax = 100) {
       }
 
       // 증가/감소 구간 추적
-      if (dy > 0.001) {
+      if (currentSign === 1) {
         if (incStart === null) incStart = x
         if (decStart !== null) {
           features.decreasing.push([Math.round(decStart*100)/100, Math.round(x*100)/100])
           decStart = null
         }
-      } else if (dy < -0.001) {
+      } else if (currentSign === -1) {
         if (decStart === null) decStart = x
         if (incStart !== null) {
           features.increasing.push([Math.round(incStart*100)/100, Math.round(x*100)/100])
