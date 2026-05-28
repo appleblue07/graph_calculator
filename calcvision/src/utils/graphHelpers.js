@@ -38,7 +38,7 @@ export const plotConfig = {
   responsive: true,
   scrollZoom: true, 
   displayModeBar: true,
-  modeBarButtonsToRemove: ['lasso2d', 'select2d'],
+  modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d'],
   displaylogo: false,
   toImageButtonOptions: { format: 'png', filename: 'calcvision_graph' },
 }

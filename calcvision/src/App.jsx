@@ -50,13 +50,16 @@ export default function App() {
       setError('')
       return
     }
-    // 유효성 검사: x=0에서 평가 시도
-    const test = evaluateAt(expr, 0)
-    if (test === null) {
+    
+    // 변경: 여러 x값에서 테스트, 하나라도 성공하면 유효
+    const testPoints = [0, 1, -1, 0.5, 2]
+    const valid = testPoints.some(x => evaluateAt(expr, x) !== null)
+    if (!valid) {
       setError('올바른 수식을 입력해주세요. 예: x^2, sin(x), e^x')
     } else {
       setError('')
     }
+
   }, [])
 
   return (

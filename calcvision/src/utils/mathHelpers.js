@@ -228,7 +228,7 @@ export function riemannRectangles(expr, a, b, n, method = 'left') {
 /**
  * 함수 분석: 극값, 변곡점, 증감 구간
  */
-export function analyzeFunctionFeatures(expr, xMin = -10, xMax = 10) {
+export function analyzeFunctionFeatures(expr, xMin = -100, xMax = 100) {
   const features = {
     localMax: [],
     localMin: [],
@@ -243,7 +243,7 @@ export function analyzeFunctionFeatures(expr, xMin = -10, xMax = 10) {
     if (!deriv) return features
     const deriv2 = getDerivative(deriv)
 
-    const step = 0.05
+    const step = 0.002
     let prevSign = null
     let incStart = null
     let decStart = null
@@ -267,13 +267,13 @@ export function analyzeFunctionFeatures(expr, xMin = -10, xMax = 10) {
       }
 
       // 증가/감소 구간 추적
-      if (dy > 0.01) {
+      if (dy > 0.001) {
         if (incStart === null) incStart = x
         if (decStart !== null) {
           features.decreasing.push([Math.round(decStart*100)/100, Math.round(x*100)/100])
           decStart = null
         }
-      } else if (dy < -0.01) {
+      } else if (dy < -0.001) {
         if (decStart === null) decStart = x
         if (incStart !== null) {
           features.increasing.push([Math.round(incStart*100)/100, Math.round(x*100)/100])
