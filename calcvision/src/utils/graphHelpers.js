@@ -36,6 +36,7 @@ export function getBaseLayout(title = '') {
  */
 export const plotConfig = {
   responsive: true,
+  scrollZoom: true, 
   displayModeBar: true,
   modeBarButtonsToRemove: ['lasso2d', 'select2d'],
   displaylogo: false,

@@ -120,8 +120,8 @@ export default function GraphCanvas({
   }, [expression, showDerivative, tangentX, showTangent, integralRange, showIntegral, riemannData, xRange])
 
   const layout = {
-    ...getBaseLayout(),
-    xaxis: { ...getBaseLayout().xaxis, range: xRange },
+  ...getBaseLayout(),
+    xaxis: { ...getBaseLayout().xaxis, range: [-10, 10], scaleanchor: 'y' },
     yaxis: { ...getBaseLayout().yaxis, range: [-10, 10] },
     autosize: true,
   }
